@@ -1,0 +1,67 @@
+/* ========================================
+   WISHLIST BOOKMARK BUTTON
+======================================== */
+
+.bookmark-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 1px solid #ded8ce;
+  border-radius: 5px;
+
+  background: #fffdf9;
+
+  color: #706c65;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.bookmark-button:hover:not(:disabled) {
+  background: #f0e2d9;
+
+  border-color: #a05239;
+
+  color: #a05239;
+}
+
+.bookmark-button.is-saved {
+  background: #f0e2d9;
+
+  border-color: #d9b9a7;
+
+  color: #a05239;
+}
+
+.bookmark-button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+.bookmark-button:focus-visible {
+  outline: 2px solid #a05239;
+
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bookmark-button {
+    transition: none;
+  }
+
+}

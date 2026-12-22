@@ -1,0 +1,559 @@
+/* ========================================
+   OUTINGS — PHOTOGRAPH EDITOR
+======================================== */
+
+.edit-photo-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.edit-photo-count {
+  flex-shrink: 0;
+
+  margin-top: 8px;
+
+  color: #a05239;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+
+/* ========================================
+   CAPACITY INDICATOR
+======================================== */
+
+.edit-photo-capacity {
+  width: 100%;
+  height: 5px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: #e8e1d7;
+}
+
+.edit-photo-capacity-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #a05239;
+
+  transition: width 220ms ease;
+}
+
+
+/* ========================================
+   PHOTO SECTIONS
+======================================== */
+
+.edit-photo-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.edit-photo-section-title {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.edit-photo-section-title h4 {
+  margin: 0;
+
+  color: #353832;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.edit-photo-section-title > span {
+  color: #706c65;
+
+  font-size: 11px;
+}
+
+
+/* ========================================
+   PHOTOGRAPH GRID
+======================================== */
+
+.edit-photo-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.edit-photo-card {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #ded8ce;
+  border-radius: 6px;
+
+  background: #f4f0e9;
+}
+
+.edit-photo-image {
+  position: relative;
+
+  aspect-ratio: 1 / 1;
+
+  overflow: hidden;
+
+  background: #e8e3db;
+}
+
+.edit-photo-image > img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    opacity 180ms ease,
+    filter 180ms ease;
+}
+
+.edit-photo-caption {
+  padding: 10px 7px;
+
+  overflow: hidden;
+
+  color: #706c65;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   REMOVE AND UNDO BUTTONS
+======================================== */
+
+.edit-section-fields .edit-photo-action {
+  position: absolute;
+
+  top: 8px;
+  right: 8px;
+
+  z-index: 2;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+
+  background: rgba(255, 253, 249, 0.95);
+
+  color: #a13d2c;
+
+  cursor: pointer;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.edit-section-fields .edit-photo-action:hover:not(:disabled) {
+  background: #a13d2c;
+
+  color: #ffffff;
+}
+
+.edit-section-fields .edit-photo-action--undo {
+  color: #456b50;
+}
+
+.edit-section-fields .edit-photo-action--undo:hover:not(:disabled) {
+  background: #456b50;
+
+  color: #ffffff;
+}
+
+
+/* ========================================
+   PENDING REMOVAL
+======================================== */
+
+.edit-photo-card.is-removed {
+  border-color: #cba397;
+
+  background: #f5e7e1;
+}
+
+.edit-photo-card.is-removed img {
+  opacity: 0.35;
+
+  filter: grayscale(70%);
+}
+
+.edit-photo-card.is-removed .edit-photo-caption {
+  color: #a13d2c;
+}
+
+.edit-photo-card.is-new {
+  border-color: #b7c6b4;
+}
+
+.edit-photo-card.is-new .edit-photo-caption {
+  background: #edf1e9;
+
+  color: #456b50;
+}
+
+
+/* ========================================
+   IMAGE PLACEHOLDER
+======================================== */
+
+.edit-photo-placeholder {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 12px;
+
+  box-sizing: border-box;
+
+  color: #91887c;
+
+  text-align: center;
+}
+
+.edit-photo-placeholder span {
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+
+/* ========================================
+   UPLOAD AREA
+======================================== */
+
+.edit-section-fields .edit-photo-upload {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 28px 16px;
+
+  border: 1px dashed #c8b6a6;
+  border-radius: 6px;
+
+  background: #f7f3ed;
+
+  color: #a05239;
+
+  font: inherit;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.edit-section-fields .edit-photo-upload:hover:not(:disabled) {
+  border-color: #a05239;
+
+  background: #f0e6dc;
+}
+
+.edit-photo-upload-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 49px;
+  height: 49px;
+
+  margin-bottom: 2px;
+
+  border-radius: 50%;
+
+  background: #eadcd0;
+
+  color: #a05239;
+}
+
+.edit-photo-upload strong {
+  color: #a05239;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.edit-photo-upload > span {
+  color: #706c65;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.edit-photo-upload small {
+  color: #91887c;
+
+  font-size: 10px;
+}
+
+.edit-photo-upload:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   EMPTY, LOADING AND ERROR STATES
+======================================== */
+
+.edit-photo-state,
+.edit-photo-empty {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 25px 18px;
+
+  border: 1px solid #e2dcd2;
+  border-radius: 6px;
+
+  background: #f4f0e9;
+
+  color: #706c65;
+
+  text-align: center;
+}
+
+.edit-photo-state p,
+.edit-photo-empty p {
+  margin: 0;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+.edit-photo-state strong {
+  color: #353832;
+
+  font-size: 13px;
+}
+
+.edit-section-fields .edit-photo-retry {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 9px 14px;
+
+  border: 1px solid #dcd6cc;
+  border-radius: 5px;
+
+  background: #fffdf9;
+
+  color: #a05239;
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* ========================================
+   VALIDATION
+======================================== */
+
+.edit-photo-validation {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 13px;
+
+  border: 1px solid #e2c2b7;
+  border-radius: 5px;
+
+  background: #f7eae5;
+
+  color: #a13d2c;
+}
+
+.edit-photo-validation > svg {
+  flex-shrink: 0;
+}
+
+.edit-photo-validation p {
+  margin: 0;
+
+  font-size: 11px;
+
+  line-height: 1.8;
+
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   PENDING CHANGES SUMMARY
+======================================== */
+
+.edit-photo-summary {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 18px;
+
+  border: 1px solid #e2dcd2;
+  border-radius: 6px;
+
+  background: #f4f0e9;
+}
+
+.edit-photo-summary h4 {
+  margin: 0 0 3px;
+
+  color: #353832;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.edit-photo-summary > div {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  color: #706c65;
+
+  font-size: 12px;
+}
+
+.edit-photo-summary strong {
+  color: #353832;
+}
+
+.edit-photo-summary .edit-photo-remove-count {
+  color: #a13d2c;
+}
+
+.edit-photo-summary-total {
+  padding-top: 12px;
+
+  border-top: 1px solid #ded8ce;
+}
+
+
+/* ========================================
+   ANIMATION
+======================================== */
+
+.edit-photo-spinner {
+  animation: edit-photo-spin 850ms linear infinite;
+}
+
+@keyframes edit-photo-spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+  .edit-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .edit-photo-upload {
+    padding: 22px 12px;
+  }
+
+  .edit-photo-summary {
+    padding: 14px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .edit-photo-spinner {
+    animation: none;
+  }
+
+  .edit-photo-card *,
+  .edit-photo-capacity-fill,
+  .edit-photo-upload {
+    transition: none !important;
+  }
+
+}

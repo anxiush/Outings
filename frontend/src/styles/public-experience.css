@@ -1,0 +1,780 @@
+/* ========================================
+   PUBLIC EXPERIENCE — PAGE
+======================================== */
+
+.public-experience-page {
+  --public-background: #f8f7f4;
+  --public-surface: #fffdf9;
+  --public-text: #252420;
+  --public-muted: #706c65;
+  --public-accent: #a05239;
+  --public-border: #ded8ce;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+
+  padding: 36px 42px 64px;
+
+  background: var(--public-background);
+  color: var(--public-text);
+}
+
+
+/* ========================================
+   TOP NAVIGATION
+======================================== */
+
+.public-story-topbar {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  max-width: 1100px;
+
+  margin: 0 auto;
+
+  padding-bottom: 24px;
+
+  border-bottom: 1px solid var(--public-border);
+}
+
+.public-story-back {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  color: var(--public-accent);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: color 180ms ease;
+}
+
+.public-story-back:hover {
+  color: #783c29;
+}
+
+.public-story-visibility {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--public-muted);
+
+  font-size: 11px;
+}
+
+
+/* ========================================
+   STORY CONTAINER
+======================================== */
+
+.public-outing-story {
+  width: 100%;
+  max-width: 1100px;
+
+  min-width: 0;
+
+  margin: 0 auto;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   STORY HEADER
+======================================== */
+
+.public-story-header {
+  max-width: 900px;
+
+  margin: 0 auto;
+
+  padding: 58px 0 36px;
+}
+
+.public-story-eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 22px;
+
+  color: var(--public-accent);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+.public-story-header h1 {
+  margin: 0;
+
+  color: var(--public-text);
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: clamp(38px, 5.5vw, 76px);
+
+  font-weight: 500;
+
+  line-height: 1.12;
+
+  letter-spacing: -1.8px;
+}
+
+.public-story-location {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  margin-top: 22px;
+
+  color: var(--public-muted);
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+.public-story-location svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--public-accent);
+}
+
+
+/* ========================================
+   AUTHOR AND METADATA
+======================================== */
+
+.public-story-metadata {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 25px;
+
+  margin-top: 32px;
+
+  padding-top: 26px;
+
+  border-top: 1px solid var(--public-border);
+}
+
+.public-story-author {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.public-story-avatar {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  border: 1px solid #dfd2c4;
+  border-radius: 50%;
+
+  background: #eee5da;
+
+  color: var(--public-accent);
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: 25px;
+}
+
+.public-story-author-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.public-story-author-info strong {
+  color: var(--public-text);
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.public-story-author-info > span {
+  color: var(--public-muted);
+
+  font-size: 11px;
+}
+
+.public-story-date {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  margin-top: 3px;
+
+  color: var(--public-muted);
+
+  font-size: 10px;
+}
+
+.public-story-date svg {
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   STORY RATING
+======================================== */
+
+.public-story-rating {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 8px;
+}
+
+.public-story-stars {
+  display: flex;
+
+  align-items: center;
+
+  gap: 4px;
+
+  color: var(--public-accent);
+}
+
+.public-story-rating > span {
+  color: var(--public-muted);
+
+  font-size: 11px;
+}
+
+
+/* ========================================
+   COVER PHOTOGRAPH
+======================================== */
+
+.public-story-cover {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  max-height: 600px;
+
+  overflow: hidden;
+
+  border-radius: 5px;
+
+  background: #dedfd3;
+}
+
+.public-story-cover > img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.public-cover-placeholder {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  padding: 24px;
+
+  color: #647360;
+
+  text-align: center;
+}
+
+.public-cover-placeholder > span {
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: 21px;
+
+  font-style: italic;
+}
+
+
+/* ========================================
+   STORY SECTIONS
+======================================== */
+
+.public-story-section {
+  max-width: 900px;
+
+  margin: 0 auto;
+
+  padding: 52px 0;
+
+  border-bottom: 1px solid var(--public-border);
+}
+
+.public-section-eyebrow {
+  display: block;
+
+  margin-bottom: 15px;
+
+  color: var(--public-accent);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.6px;
+
+  text-transform: uppercase;
+}
+
+.public-story-section h2 {
+  margin: 0 0 25px;
+
+  color: var(--public-text);
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: clamp(28px, 3.5vw, 40px);
+
+  font-weight: 500;
+
+  line-height: 1.3;
+
+  letter-spacing: -0.6px;
+}
+
+
+/* ========================================
+   FULL REVIEW
+======================================== */
+
+.public-story-review {
+  color: #4f5049;
+
+  font-size: 15px;
+
+  line-height: 2;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+}
+
+.public-review-empty {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 22px;
+
+  border: 1px solid var(--public-border);
+  border-radius: 4px;
+
+  color: var(--public-muted);
+
+  background: var(--public-surface);
+}
+
+.public-review-empty svg {
+  flex-shrink: 0;
+
+  color: var(--public-accent);
+}
+
+.public-review-empty p {
+  margin: 0;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   DESTINATION CARD
+======================================== */
+
+.public-destination-card {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 22px;
+
+  padding: 28px;
+
+  border: 1px solid var(--public-border);
+  border-radius: 5px;
+
+  background: var(--public-surface);
+}
+
+.public-destination-icon {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 65px;
+  height: 65px;
+
+  border-radius: 4px;
+
+  background: #eee5da;
+
+  color: var(--public-accent);
+}
+
+.public-destination-info {
+  min-width: 0;
+}
+
+.public-destination-info > span {
+  color: var(--public-accent);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+.public-destination-info h3 {
+  margin: 8px 0 10px;
+
+  color: var(--public-text);
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: 27px;
+
+  font-weight: 500;
+}
+
+.public-destination-info p {
+  margin: 4px 0;
+
+  color: var(--public-muted);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   STORY FOOTER
+======================================== */
+
+.public-story-footer {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 55px 20px 15px;
+
+  text-align: center;
+}
+
+.public-story-footer > svg {
+  color: var(--public-accent);
+}
+
+.public-story-footer h3 {
+  margin: 0;
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: 29px;
+
+  font-weight: 500;
+}
+
+.public-story-footer p {
+  max-width: 420px;
+
+  margin: 0 0 8px;
+
+  color: var(--public-muted);
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   LOADING AND ERROR STATES
+======================================== */
+
+.public-story-state {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  min-height: 420px;
+
+  padding: 35px 20px;
+
+  text-align: center;
+}
+
+.public-story-state > svg {
+  color: var(--public-accent);
+}
+
+.public-story-state h2 {
+  margin: 0;
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: 32px;
+
+  font-weight: 500;
+}
+
+.public-story-state p {
+  max-width: 420px;
+
+  margin: 0;
+
+  color: var(--public-muted);
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+.public-story-retry {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 12px 20px;
+
+  border: 1px solid var(--public-accent);
+  border-radius: 4px;
+
+  background: transparent;
+
+  color: var(--public-accent);
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.public-story-retry:hover {
+  background: var(--public-accent);
+
+  color: #ffffff;
+}
+
+
+/* ========================================
+   SPINNER
+======================================== */
+
+.public-story-spinner {
+  animation: public-story-spin 1s linear infinite;
+}
+
+@keyframes public-story-spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.public-story-back:focus-visible,
+.public-story-retry:focus-visible {
+  outline: 2px solid var(--public-accent);
+
+  outline-offset: 5px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+  .public-experience-page {
+    padding: 30px 28px 50px;
+  }
+
+  .public-story-header {
+    padding-top: 42px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .public-experience-page {
+    padding: 22px 18px 40px;
+  }
+
+  .public-story-topbar {
+    padding-bottom: 20px;
+  }
+
+  .public-story-header {
+    padding: 35px 0 28px;
+  }
+
+  .public-story-header h1 {
+    font-size: 40px;
+
+    letter-spacing: -1px;
+  }
+
+  .public-story-eyebrow {
+    font-size: 9px;
+  }
+
+  .public-story-location {
+    font-size: 12px;
+  }
+
+  .public-story-metadata {
+    gap: 20px;
+  }
+
+  .public-story-rating {
+    align-items: flex-start;
+  }
+
+  .public-story-cover {
+    aspect-ratio: 4 / 3;
+  }
+
+  .public-story-section {
+    padding: 35px 0;
+  }
+
+  .public-story-review {
+    font-size: 14px;
+
+    line-height: 1.9;
+  }
+
+  .public-destination-card {
+    gap: 15px;
+
+    padding: 20px;
+  }
+
+  .public-destination-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .public-destination-info h3 {
+    font-size: 23px;
+  }
+
+  .public-story-footer {
+    padding-top: 40px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .public-story-spinner {
+    animation: none;
+  }
+
+  .public-story-back {
+    transition: none;
+  }
+
+}
+
+/* ========================================
+   PUBLIC STORY WISHLIST ACTION
+======================================== */
+
+.public-wishlist-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: #706c65;
+    font-size: 13px;
+}

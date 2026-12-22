@@ -1,0 +1,135 @@
+/* Map controls container */
+
+.outings-map-controls {
+  position: absolute;
+  right: 20px;
+  bottom: 34px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Shared control button */
+
+.map-control-button {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: #ffffff;
+  color: #343a32;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.map-control-button:hover:not(:disabled) {
+  background: #f4f0eb;
+  color: #9d503a;
+}
+
+.map-control-button:disabled {
+  color: #b9b9b2;
+  cursor: not-allowed;
+}
+
+.map-control-button:focus-visible {
+  outline: 2px solid #9d503a;
+  outline-offset: -3px;
+}
+
+/* Current location button */
+
+.map-locate-button {
+  color: #9d503a;
+  border: 1px solid #e6e2dc;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(33, 32, 27, 0.12);
+}
+
+.map-locate-button.is-located {
+  color: #3679d8;
+}
+
+.map-locate-button.is-located:hover:not(:disabled) {
+  color: #2862b8;
+  background: #eef4fc;
+}
+
+/* Zoom controls group */
+
+.map-zoom-controls {
+  overflow: hidden;
+  border: 1px solid #e6e2dc;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 15px rgba(33, 32, 27, 0.12);
+}
+
+.map-control-divider {
+  height: 1px;
+  margin: 0 10px;
+  background: #ebe8e2;
+}
+
+/* Location loading animation */
+
+.map-location-spinner {
+  animation: map-location-spin 0.9s linear infinite;
+}
+
+@keyframes map-location-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Location error message */
+
+.map-location-error {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: 240px;
+  max-width: calc(100vw - 40px);
+  padding: 13px 15px;
+  border: 1px solid #e8ddd6;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #9d503a;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 12px;
+  line-height: 1.6;
+  box-shadow: 0 3px 18px rgba(33, 32, 27, 0.12);
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 600px) {
+  .outings-map-controls {
+    right: 14px;
+    bottom: 30px;
+    gap: 10px;
+  }
+
+  .map-control-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-control-button {
+    transition: none;
+  }
+
+  .map-location-spinner {
+    animation: none;
+  }
+}

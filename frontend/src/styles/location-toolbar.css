@@ -1,0 +1,343 @@
+/* =========================================
+   LOCATION SELECTION TOOLBAR
+========================================= */
+
+.location-toolbar-container {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1050;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: max-content;
+  max-width: calc(100% - 180px);
+
+  font-family: inherit;
+}
+
+/* =========================================
+   DEFAULT DROP PIN BUTTON
+========================================= */
+
+.location-drop-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 15px 24px;
+
+  background: #292e29;
+  color: #ffffff;
+
+  border: 1px solid #292e29;
+  border-radius: 14px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 16px rgba(28, 31, 27, 0.18),
+    0 2px 5px rgba(28, 31, 27, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.location-drop-button:hover {
+  background: #3b423a;
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 22px rgba(28, 31, 27, 0.23);
+}
+
+.location-drop-button:active {
+  transform: translateY(0);
+}
+
+.location-drop-button svg {
+  color: #e4b59f;
+}
+
+/* =========================================
+   MAIN TOOLBAR
+========================================= */
+
+.location-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+
+  max-width: 100%;
+  padding: 13px 15px;
+
+  background: #ffffff;
+  border: 1px solid #e8e3dc;
+  border-radius: 18px;
+
+  box-shadow:
+    0 12px 35px rgba(38, 34, 28, 0.15),
+    0 3px 8px rgba(38, 34, 28, 0.05);
+
+  animation: location-toolbar-appear 0.25s ease;
+}
+
+@keyframes location-toolbar-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   LOCATION INFORMATION
+========================================= */
+
+.location-toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.location-toolbar-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: #f5ebe4;
+  color: #a05239;
+  border-radius: 12px;
+}
+
+.location-toolbar-icon.confirmed {
+  background: #e8f0e9;
+  color: #38664b;
+}
+
+.location-toolbar-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.location-toolbar-text strong {
+  color: #292e29;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.location-toolbar-text span {
+  color: #85877e;
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* =========================================
+   TOOLBAR ACTIONS
+========================================= */
+
+.location-toolbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.location-toolbar-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 42px;
+  padding: 0 15px;
+
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Cancel button */
+
+.location-cancel-button {
+  background: #ffffff;
+  border: 1px solid #e7e2dc;
+  color: #716e67;
+}
+
+.location-cancel-button:hover {
+  background: #f6f3ef;
+  color: #292e29;
+}
+
+/* Confirm button */
+
+.location-confirm-button {
+  background: #a05239;
+  border: 1px solid #a05239;
+  color: #ffffff;
+}
+
+.location-confirm-button:hover:not(:disabled) {
+  background: #87422e;
+  border-color: #87422e;
+}
+
+.location-confirm-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Change location button */
+
+.location-change-button {
+  background: #f5f1ec;
+  border: 1px solid #f5f1ec;
+  color: #80513f;
+}
+
+.location-change-button:hover {
+  background: #eee3da;
+  border-color: #eee3da;
+}
+
+/* Remove location button */
+
+.location-toolbar-actions .location-remove-button {
+  width: 42px;
+  padding: 0;
+
+  background: #ffffff;
+  border: 1px solid #e9e4de;
+  color: #8e8981;
+}
+
+.location-remove-button:hover {
+  background: #fcf0ed;
+  border-color: #f2d8d1;
+  color: #b34c3a;
+}
+
+/* Keyboard accessibility */
+
+.location-toolbar-container button:focus-visible {
+  outline: 2px solid #a05239;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1300px) {
+  .location-toolbar {
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .location-toolbar-info {
+    width: 100%;
+  }
+
+  .location-toolbar-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .location-toolbar-container {
+    bottom: 28px;
+    max-width: calc(100% - 110px);
+    left: calc(50% - 22px);
+  }
+
+  .location-toolbar {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 15px;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .location-toolbar-info {
+    gap: 9px;
+  }
+
+  .location-toolbar-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .location-toolbar-text strong {
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .location-toolbar-text span {
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .location-toolbar-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .location-toolbar-actions button {
+    padding: 0 11px;
+    font-size: 11px;
+    min-height: 40px;
+  }
+
+  .location-drop-button {
+    padding: 13px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .location-toolbar {
+    animation: none;
+  }
+
+  .location-drop-button,
+  .location-toolbar-actions button {
+    transition: none;
+  }
+}

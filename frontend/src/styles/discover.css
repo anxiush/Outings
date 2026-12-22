@@ -1,0 +1,692 @@
+/* ========================================
+   OUTINGS — DISCOVER PAGE
+======================================== */
+
+.discover-page {
+  --discover-background: #f8f7f4;
+  --discover-surface: #fffdf9;
+  --discover-text: #252420;
+  --discover-muted: #706c65;
+  --discover-accent: #a05239;
+  --discover-border: #ded8ce;
+
+  width: 100%;
+  min-height: 100%;
+
+  padding: 48px 42px 64px;
+
+  box-sizing: border-box;
+
+  background: var(--discover-background);
+
+  color: var(--discover-text);
+}
+
+.discover-header,
+.discover-content {
+  width: 100%;
+  max-width: 1250px;
+
+  margin-inline: auto;
+}
+
+
+/* ========================================
+   EDITORIAL INTRODUCTION
+======================================== */
+
+.discover-intro {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 32px;
+
+  padding: 20px 0 42px;
+
+  overflow: hidden;
+}
+
+.discover-intro-content {
+  position: relative;
+
+  z-index: 1;
+
+  max-width: 780px;
+}
+
+.discover-eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 23px;
+
+  color: var(--discover-accent);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+.discover-eyebrow-line {
+  width: 30px;
+  height: 1px;
+
+  background: var(--discover-accent);
+}
+
+.discover-intro h1 {
+  margin: 0;
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: clamp(42px, 5vw, 76px);
+
+  font-weight: 500;
+
+  line-height: 1.12;
+
+  letter-spacing: -2.5px;
+}
+
+.discover-intro h1 em {
+  color: var(--discover-accent);
+
+  font-weight: 400;
+}
+
+.discover-description {
+  max-width: 580px;
+
+  margin: 24px 0 0;
+
+  color: var(--discover-muted);
+
+  font-size: 14px;
+
+  line-height: 1.9;
+}
+
+.discover-compass-decoration {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 180px;
+  height: 180px;
+
+  margin-right: 15px;
+
+  color: #c9b5a3;
+
+  opacity: 0.65;
+
+  transform: rotate(-18deg);
+}
+
+
+/* ========================================
+   COMMUNITY STATISTICS
+======================================== */
+
+.discover-statistics {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  padding: 26px 0;
+
+  border-top: 1px solid var(--discover-border);
+  border-bottom: 1px solid var(--discover-border);
+}
+
+.discover-statistic {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  padding: 0 24px;
+
+  border-right: 1px solid var(--discover-border);
+}
+
+.discover-statistic:first-child {
+  padding-left: 0;
+}
+
+.discover-statistic:last-child {
+  border-right: 0;
+}
+
+.discover-statistic strong {
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: clamp(26px, 3vw, 40px);
+
+  font-weight: 500;
+
+  line-height: 1.2;
+}
+
+.discover-statistic span {
+  color: var(--discover-muted);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   SEARCH INTERFACE
+======================================== */
+
+.discover-search-section {
+  margin-top: 34px;
+}
+
+.discover-search {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  min-height: 65px;
+
+  padding: 0 22px;
+
+  border: 1px solid var(--discover-border);
+  border-radius: 5px;
+
+  background: var(--discover-surface);
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.discover-search:focus-within {
+  border-color: var(--discover-accent);
+
+  box-shadow: 0 0 0 3px rgba(160, 82, 57, 0.08);
+}
+
+.discover-search-icon {
+  flex-shrink: 0;
+
+  color: var(--discover-accent);
+}
+
+.discover-search input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 20px 0;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  color: var(--discover-text);
+
+  font: inherit;
+  font-size: 14px;
+}
+
+.discover-search input::placeholder {
+  color: #969087;
+}
+
+.discover-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.discover-search-clear {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: var(--discover-muted);
+
+  cursor: pointer;
+}
+
+.discover-search-clear:hover {
+  background: #eee8df;
+
+  color: var(--discover-accent);
+}
+
+.discover-search-decoration {
+  display: flex;
+
+  align-items: center;
+
+  padding-left: 17px;
+
+  border-left: 1px solid var(--discover-border);
+
+  color: var(--discover-accent);
+}
+
+.discover-search-caption {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: 12px;
+
+  color: var(--discover-muted);
+
+  font-size: 10px;
+}
+
+
+/* ========================================
+   DISCOVER CONTENT
+======================================== */
+
+.discover-content {
+  margin-top: 52px;
+}
+
+.discover-section-heading {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 24px;
+}
+
+.discover-section-eyebrow {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--discover-accent);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+.discover-section-heading h2 {
+  margin: 0;
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: clamp(27px, 3vw, 38px);
+
+  font-weight: 500;
+
+  letter-spacing: -0.7px;
+}
+
+.discover-result-count {
+  padding-bottom: 4px;
+
+  color: var(--discover-muted);
+
+  font-size: 11px;
+}
+
+
+/* ========================================
+   LOADING, EMPTY AND ERROR STATES
+======================================== */
+
+.discover-state {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  min-height: 280px;
+
+  padding: 45px 25px;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--discover-border);
+  border-radius: 5px;
+
+  background: var(--discover-surface);
+
+  text-align: center;
+}
+
+.discover-state > svg {
+  color: var(--discover-accent);
+}
+
+.discover-state h3 {
+  margin: 0;
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: 27px;
+
+  font-weight: 500;
+}
+
+.discover-state p {
+  max-width: 400px;
+
+  margin: 0;
+
+  color: var(--discover-muted);
+
+  font-size: 12px;
+
+  line-height: 1.8;
+}
+
+.discover-state button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  margin-top: 8px;
+
+  padding: 12px 18px;
+
+  border: 1px solid var(--discover-border);
+  border-radius: 4px;
+
+  background: transparent;
+
+  color: var(--discover-accent);
+
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: background 180ms ease;
+}
+
+.discover-state button:hover {
+  background: #f0e9e0;
+}
+
+.discover-spinner {
+  animation: discover-spin 850ms linear infinite;
+}
+
+@keyframes discover-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ========================================
+   TEMPORARY EXPERIENCE LIST
+======================================== */
+
+.discover-preview-list {
+  display: flex;
+  flex-direction: column;
+
+  border-top: 1px solid var(--discover-border);
+}
+
+.discover-preview-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 23px 0;
+
+  border-bottom: 1px solid var(--discover-border);
+}
+
+.discover-preview-icon {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 60px;
+  height: 60px;
+
+  border-radius: 5px;
+
+  background: #eee5da;
+
+  color: var(--discover-accent);
+}
+
+.discover-preview-info {
+  flex: 1;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.discover-preview-info > span {
+  color: var(--discover-accent);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+.discover-preview-info h3 {
+  margin: 6px 0;
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.discover-preview-info p {
+  margin: 0;
+
+  color: var(--discover-muted);
+
+  font-size: 12px;
+}
+
+.discover-preview-info small {
+  display: block;
+
+  margin-top: 8px;
+
+  color: var(--discover-muted);
+
+  font-size: 10px;
+}
+
+.discover-preview-rating {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--discover-accent);
+
+  font-size: 13px;
+}
+
+.discover-page button:focus-visible {
+  outline: 2px solid var(--discover-accent);
+
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+
+  .discover-page {
+    padding: 36px 28px 48px;
+  }
+
+  .discover-compass-decoration {
+    width: 110px;
+    height: 110px;
+
+    margin-right: 0;
+  }
+
+  .discover-compass-decoration svg {
+    width: 110px;
+    height: 110px;
+  }
+
+  .discover-statistic {
+    padding: 0 16px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .discover-page {
+    padding: 24px 18px 40px;
+  }
+
+  .discover-intro {
+    padding: 10px 0 30px;
+  }
+
+  .discover-intro h1 {
+    font-size: 43px;
+
+    letter-spacing: -1.6px;
+  }
+
+  .discover-description {
+    margin-top: 18px;
+
+    font-size: 13px;
+  }
+
+  .discover-compass-decoration {
+    display: none;
+  }
+
+  .discover-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    row-gap: 24px;
+  }
+
+  .discover-statistic {
+    padding: 0 16px;
+  }
+
+  .discover-statistic:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .discover-statistic:nth-child(even) {
+    border-right: 0;
+  }
+
+  .discover-search {
+    gap: 11px;
+
+    padding: 0 15px;
+  }
+
+  .discover-search input {
+    font-size: 12px;
+  }
+
+  .discover-search-decoration {
+    display: none;
+  }
+
+  .discover-search-caption span:last-child {
+    display: none;
+  }
+
+  .discover-content {
+    margin-top: 38px;
+  }
+
+  .discover-preview-item {
+    gap: 12px;
+  }
+
+  .discover-preview-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .discover-preview-info h3 {
+    font-size: 19px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .discover-spinner {
+    animation: none;
+  }
+
+  .discover-page * {
+    transition: none !important;
+  }
+
+}

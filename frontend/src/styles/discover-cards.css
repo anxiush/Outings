@@ -1,0 +1,771 @@
+/* ========================================
+   DISCOVER — EXPERIENCE GRID
+======================================== */
+
+.discover-grid-wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.discover-experience-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 40px;
+}
+
+
+/* ========================================
+   EXPERIENCE CARD
+======================================== */
+
+.experience-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: var(--discover-surface);
+
+    border: 1px solid var(--discover-border);
+    border-radius: 5px;
+
+    overflow: hidden;
+
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.experience-card:hover {
+    border-color: #c9b9a9;
+
+    box-shadow: 0 8px 24px rgba(45, 38, 28, 0.06);
+}
+
+
+/* ========================================
+   COVER PHOTOGRAPH
+======================================== */
+
+.experience-card-cover {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    background: #e1e1d6;
+}
+
+.experience-card-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 650ms ease;
+}
+
+.experience-card:hover .experience-card-image {
+    transform: scale(1.045);
+}
+
+
+/* ========================================
+   PHOTOGRAPH COUNT
+======================================== */
+
+.experience-card-photo-count {
+    position: absolute;
+
+    right: 12px;
+    bottom: 12px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 7px 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 3px;
+
+    background: rgba(25, 28, 24, 0.72);
+
+    backdrop-filter: blur(6px);
+
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   LOADING SKELETON
+======================================== */
+
+.experience-card-skeleton {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(100deg,
+            #dfded4 20%,
+            #eeede6 50%,
+            #dfded4 80%);
+
+    background-size: 200% 100%;
+
+    animation:
+        experience-card-shimmer 1.6s linear infinite;
+}
+
+@keyframes experience-card-shimmer {
+
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+
+}
+
+
+/* ========================================
+   PHOTOGRAPH FALLBACK
+======================================== */
+
+.experience-card-fallback {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    overflow: hidden;
+
+    background: #dedfd3;
+
+    color: #647360;
+
+    text-align: center;
+}
+
+.experience-card-decoration {
+    position: absolute;
+
+    right: -30px;
+    bottom: -35px;
+
+    opacity: 0.13;
+
+    transform: rotate(-18deg);
+}
+
+.experience-card-fallback>span {
+    position: relative;
+
+    font-family: var(--font-display, Georgia, serif);
+
+    font-size: 18px;
+
+    font-style: italic;
+}
+
+
+/* ========================================
+   CARD CONTENT
+======================================== */
+
+.experience-card-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 22px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   CATEGORY AND CITY
+======================================== */
+
+.experience-card-meta {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+    color: var(--discover-accent);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1.1px;
+
+    line-height: 1.6;
+
+    text-transform: uppercase;
+}
+
+.experience-card-meta-dot {
+    width: 3px;
+    height: 3px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--discover-accent);
+}
+
+
+/* ========================================
+   TITLE
+======================================== */
+
+.experience-card-title {
+    display: -webkit-box;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+
+    overflow: hidden;
+
+    margin: 0;
+
+    color: var(--discover-text);
+
+    font-family: var(--font-display, Georgia, serif);
+
+    font-size: clamp(22px, 2.1vw, 28px);
+
+    font-weight: 500;
+
+    line-height: 1.3;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* ========================================
+   LOCATION
+======================================== */
+
+.experience-card-location {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 7px;
+
+    margin-top: 12px;
+
+    color: var(--discover-muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+.experience-card-location svg {
+    flex-shrink: 0;
+
+    margin-top: 1px;
+
+    color: var(--discover-accent);
+}
+
+
+/* ========================================
+   REVIEW EXCERPT
+======================================== */
+
+.experience-card-review {
+    display: -webkit-box;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+
+    margin: 17px 0 24px;
+
+    color: var(--discover-muted);
+
+    font-size: 12px;
+
+    line-height: 1.85;
+
+    white-space: pre-line;
+}
+
+.experience-card-review.is-empty {
+    color: #938b80;
+
+    font-style: italic;
+}
+
+
+/* ========================================
+   CARD FOOTER
+======================================== */
+
+.experience-card-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: auto;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--discover-border);
+}
+
+
+/* ========================================
+   AUTHOR
+======================================== */
+
+.experience-card-author {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.experience-card-avatar {
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    border: 1px solid #dfd2c4;
+    border-radius: 50%;
+
+    background: #eee5da;
+
+    color: var(--discover-accent);
+
+    font-family: var(--font-display, Georgia, serif);
+
+    font-size: 16px;
+}
+
+.experience-card-author-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.experience-card-author-info strong {
+    overflow: hidden;
+
+    color: var(--discover-text);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.experience-card-author-info time {
+    color: var(--discover-muted);
+
+    font-size: 10px;
+}
+
+
+/* ========================================
+   RATING
+======================================== */
+
+.experience-card-rating {
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 6px;
+
+    color: var(--discover-accent);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   LOAD MORE
+======================================== */
+
+.discover-grid-footer {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-top: 40px;
+
+    padding: 25px 0;
+
+    border-top: 1px solid var(--discover-border);
+}
+
+.discover-grid-footer p {
+    margin: 0;
+
+    color: var(--discover-muted);
+
+    font-size: 11px;
+}
+
+.discover-load-more {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 44px;
+
+    padding: 12px 25px;
+
+    border: 1px solid var(--discover-accent);
+    border-radius: 4px;
+
+    background: transparent;
+
+    color: var(--discover-accent);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.discover-load-more:hover {
+    background: var(--discover-accent);
+
+    color: #ffffff;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .discover-experience-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        column-gap: 20px;
+        row-gap: 30px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .discover-experience-grid {
+        column-gap: 12px;
+        row-gap: 24px;
+    }
+
+    .experience-card-content {
+        padding: 15px;
+    }
+
+    .experience-card-title {
+        font-size: 21px;
+    }
+
+    .experience-card-meta {
+        font-size: 8px;
+    }
+
+    .experience-card-review {
+        font-size: 11px;
+    }
+
+    .experience-card-footer {
+        gap: 8px;
+    }
+
+    .experience-card-avatar {
+        width: 30px;
+        height: 30px;
+
+        font-size: 14px;
+    }
+
+    .experience-card-author {
+        gap: 7px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .discover-experience-grid {
+        grid-template-columns: 1fr;
+
+        row-gap: 26px;
+    }
+
+    .experience-card-content {
+        padding: 22px;
+    }
+
+    .experience-card-title {
+        font-size: 25px;
+    }
+
+    .experience-card-review {
+        font-size: 12px;
+    }
+
+    .experience-card-meta {
+        font-size: 9px;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .experience-card-skeleton {
+        animation: none;
+    }
+
+    .experience-card,
+    .experience-card-image,
+    .discover-load-more {
+        transition: none;
+    }
+
+    .experience-card:hover .experience-card-image {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   CLICKABLE EXPERIENCE CARDS
+======================================== */
+
+.experience-card-link {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  color: inherit;
+
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.experience-card-link:hover {
+  color: inherit;
+
+  text-decoration: none;
+}
+
+.experience-card-link:focus-visible {
+  outline: 2px solid var(--discover-accent);
+
+  outline-offset: -3px;
+}
+
+.experience-card-link .experience-card-content {
+  flex: 1;
+}
+
+
+/* ========================================
+   OPEN STORY INDICATOR
+======================================== */
+
+.experience-card-open {
+  position: absolute;
+
+  top: 14px;
+  right: 14px;
+
+  z-index: 2;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+
+  background: rgba(25, 28, 24, 0.65);
+
+  backdrop-filter: blur(6px);
+
+  color: #ffffff;
+
+  opacity: 0;
+
+  transform: translate(-4px, 4px);
+
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.experience-card-link:hover
+.experience-card-open,
+
+.experience-card-link:focus-visible
+.experience-card-open {
+  opacity: 1;
+
+  transform: translate(0, 0);
+}
+
+
+/* ========================================
+   TITLE INTERACTION
+======================================== */
+
+.experience-card-title {
+  transition: color 180ms ease;
+}
+
+.experience-card-link:hover
+.experience-card-title {
+  color: var(--discover-accent);
+}
+
+
+/* ========================================
+   TOUCH DEVICES
+======================================== */
+
+@media (hover: none) {
+
+  .experience-card-open {
+    opacity: 1;
+
+    transform: none;
+  }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .experience-card-open,
+  .experience-card-title {
+    transition: none;
+  }
+
+}
+
+/* ========================================
+   EXPERIENCE CARD BOOKMARK
+======================================== */
+
+.experience-card {
+  position: relative;
+}
+
+.experience-card-bookmark {
+  position: absolute;
+
+  top: 14px;
+  left: 14px;
+
+  z-index: 3;
+}
+
+.experience-card-bookmark .bookmark-button {
+  background: #fffdf9;
+
+  border-color: transparent;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.experience-card-bookmark .bookmark-button.is-saved {
+  background: #f0e2d9;
+
+  color: #a05239;
+}

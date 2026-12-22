@@ -1,0 +1,886 @@
+/* ========================================
+   OUTINGS — EDITOR SECTION STYLES
+======================================== */
+
+.edit-section-fields {
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+
+  color: #252b26;
+}
+
+.edit-section-heading {
+  margin-bottom: 2px;
+}
+
+.edit-section-heading h3 {
+  margin: 0;
+
+  font-family: var(
+    --font-display,
+    "Playfair Display",
+    Georgia,
+    serif
+  );
+
+  font-size: 28px;
+  font-weight: 500;
+
+  letter-spacing: -0.035em;
+}
+
+.edit-section-heading p {
+  margin: 8px 0 0;
+
+  color: #706c65;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   FORM FIELDS
+======================================== */
+
+.edit-section-fields .edit-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.edit-section-fields label,
+.edit-section-fields .edit-field-label {
+  color: #353832;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.edit-field-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.edit-section-fields input,
+.edit-section-fields select,
+.edit-section-fields textarea {
+  box-sizing: border-box;
+
+  width: 100%;
+
+  min-width: 0;
+  min-height: 46px;
+
+  padding: 12px 14px;
+
+  border: 1px solid #dcd6cc;
+  border-radius: 5px;
+
+  background: #fffdf9;
+
+  color: #252b26;
+
+  font: inherit;
+  font-size: 13px;
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.edit-section-fields input::placeholder,
+.edit-section-fields textarea::placeholder {
+  color: #99958c;
+}
+
+.edit-section-fields textarea {
+  min-height: 120px;
+
+  resize: vertical;
+
+  line-height: 1.8;
+}
+
+.edit-section-fields input:focus,
+.edit-section-fields select:focus,
+.edit-section-fields textarea:focus {
+  outline: none;
+
+  border-color: #a05239;
+
+  box-shadow: 0 0 0 3px rgba(160, 82, 57, 0.1);
+}
+
+
+/* ========================================
+   CATEGORY SELECT
+======================================== */
+
+.edit-select-wrapper {
+  position: relative;
+}
+
+.edit-select-wrapper select {
+  appearance: none;
+
+  padding-right: 38px;
+
+  cursor: pointer;
+}
+
+.edit-select-wrapper > svg {
+  position: absolute;
+
+  top: 50%;
+  right: 14px;
+
+  transform: translateY(-50%);
+
+  color: #706c65;
+
+  pointer-events: none;
+}
+
+.edit-category-error {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 7px;
+
+  color: #a13d2c;
+
+  font-size: 11px;
+}
+
+.edit-category-error button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #a05239;
+
+  font: inherit;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+
+/* ========================================
+   STAR RATING
+======================================== */
+
+.edit-rating-row {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+}
+
+.edit-rating-stars {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+.edit-section-fields .edit-star {
+  display: grid;
+
+  place-items: center;
+
+  width: 37px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #c8bfb3;
+
+  cursor: pointer;
+
+  transition:
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.edit-section-fields .edit-star--filled {
+  color: #a05239;
+}
+
+.edit-star:hover:not(:disabled) {
+  transform: scale(1.12);
+}
+
+.edit-rating-value {
+  color: #706c65;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* ========================================
+   PRIVACY OPTIONS
+======================================== */
+
+.edit-privacy-options {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.edit-section-fields .edit-privacy-option {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 16px;
+
+  border: 1px solid #dcd6cc;
+  border-radius: 5px;
+
+  background: #fffdf9;
+
+  color: #706c65;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.edit-privacy-option > svg {
+  flex-shrink: 0;
+}
+
+.edit-privacy-option > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.edit-privacy-option strong {
+  color: #252b26;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.edit-privacy-option span {
+  color: #706c65;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.edit-section-fields .edit-privacy-option.is-selected {
+  border-color: #a05239;
+
+  background: #f3e9e0;
+
+  color: #a05239;
+}
+
+.edit-privacy-notice {
+  margin: 0;
+
+  color: #a05239;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.edit-section-fields button:focus-visible {
+  outline: 2px solid #a05239;
+
+  outline-offset: 3px;
+}
+
+.edit-section-fields:disabled {
+  opacity: 0.65;
+}
+
+.edit-section-fields button:disabled,
+.edit-section-fields input:disabled,
+.edit-section-fields select:disabled,
+.edit-section-fields textarea:disabled {
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+  .edit-field-grid,
+  .edit-privacy-options {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-section-fields {
+    gap: 20px;
+  }
+
+  .edit-section-heading h3 {
+    font-size: 25px;
+  }
+
+  .edit-rating-stars {
+    gap: 3px;
+  }
+
+  .edit-section-fields .edit-star {
+    width: 34px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .edit-section-fields * {
+    transition: none !important;
+  }
+
+}
+
+/* ========================================
+   LOCATION EDITOR
+======================================== */
+
+.edit-location-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.edit-location-hint {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: #a05239;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* ========================================
+   INTERACTIVE MAP
+======================================== */
+
+.edit-location-map-wrapper {
+  position: relative;
+
+  isolation: isolate;
+
+  overflow: hidden;
+
+  border: 1px solid #dcd6cc;
+  border-radius: 6px;
+
+  background: #edeae4;
+}
+
+.edit-location-map {
+  width: 100%;
+  height: 300px;
+
+  background: #edeae4;
+
+  z-index: 0;
+}
+
+.edit-location-map.leaflet-container {
+  cursor: crosshair;
+
+  font-family: inherit;
+}
+
+.edit-location-map .leaflet-control-zoom {
+  overflow: hidden;
+
+  border: 1px solid #dcd6cc;
+  border-radius: 5px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.edit-location-map .leaflet-control-zoom a {
+  background: #fffdf9;
+
+  color: #353832;
+}
+
+.edit-location-map .leaflet-control-zoom a:hover {
+  background: #f0e9e0;
+}
+
+
+/* ========================================
+   CUSTOM MAP PIN
+======================================== */
+
+.edit-location-marker {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+
+  border: 0;
+}
+
+.edit-location-pin {
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  box-sizing: border-box;
+
+  border: 3px solid #fffdf9;
+
+  border-radius: 50% 50% 50% 0;
+
+  background: #a05239;
+
+  transform: rotate(-45deg);
+
+  box-shadow: -3px 4px 9px rgba(0, 0, 0, 0.25);
+}
+
+.edit-location-pin-dot {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: #fffdf9;
+}
+
+
+/* ========================================
+   RECENTER MAP BUTTON
+======================================== */
+
+.edit-section-fields .edit-map-recenter {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  z-index: 1000;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  border: 1px solid #dcd6cc;
+  border-radius: 5px;
+
+  background: #fffdf9;
+
+  color: #353832;
+
+  cursor: pointer;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.edit-section-fields .edit-map-recenter:hover:not(:disabled) {
+  background: #f3e9e0;
+
+  color: #a05239;
+}
+
+.edit-map-recenter:disabled {
+  opacity: 0.5;
+}
+
+
+/* ========================================
+   LOCATION SUMMARY
+======================================== */
+
+.edit-location-summary {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 16px;
+
+  border: 1px solid #e2dcd2;
+  border-radius: 6px;
+
+  background: #f4f0e9;
+}
+
+.edit-location-summary-icon {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 43px;
+  height: 43px;
+
+  border-radius: 50%;
+
+  background: #eadcd0;
+
+  color: #a05239;
+}
+
+.edit-location-summary-text {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+
+  gap: 5px;
+}
+
+.edit-location-summary-text strong {
+  color: #252b26;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.edit-location-summary-text span {
+  color: #706c65;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.edit-section-fields .edit-location-clear {
+  display: inline-flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 5px;
+
+  padding: 7px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #a05239;
+
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.edit-location-clear:hover:not(:disabled) {
+  color: #823b28;
+}
+
+
+/* ========================================
+   LOCATION INSTRUCTIONS
+======================================== */
+
+.edit-location-instructions {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  color: #706c65;
+}
+
+.edit-location-instructions > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+.edit-location-instructions p {
+  margin: 0;
+
+  font-size: 12px;
+
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   RESPONSIVE LOCATION EDITOR
+======================================== */
+
+@media (max-width: 600px) {
+
+  .edit-location-map {
+    height: 250px;
+  }
+
+  .edit-location-summary {
+    flex-wrap: wrap;
+
+    padding: 13px;
+  }
+
+  .edit-section-fields .edit-location-clear {
+    margin-left: auto;
+  }
+
+}
+
+/* ========================================
+   LOCATION SEARCH
+======================================== */
+
+.edit-location-search {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+}
+
+.edit-location-search > p {
+  flex: 1;
+
+  margin: 0;
+
+  color: #706c65;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+.edit-section-fields .edit-location-search-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 8px;
+
+  min-height: 42px;
+
+  padding: 11px 16px;
+
+  border: 1px solid #a05239;
+  border-radius: 5px;
+
+  background: #a05239;
+
+  color: #ffffff;
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.edit-section-fields .edit-location-search-button:hover:not(:disabled) {
+  border-color: #823b28;
+
+  background: #823b28;
+}
+
+.edit-location-search-button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   SEARCH FEEDBACK
+======================================== */
+
+.edit-location-search-error,
+.edit-location-search-notice {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 13px 15px;
+
+  border-radius: 5px;
+}
+
+.edit-location-search-error {
+  border: 1px solid #e2c2b7;
+
+  background: #f7eae5;
+
+  color: #a13d2c;
+}
+
+.edit-location-search-notice {
+  border: 1px solid #d6dfcf;
+
+  background: #edf1e9;
+
+  color: #456b50;
+}
+
+.edit-location-search-error > svg,
+.edit-location-search-notice > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.edit-location-search-error p,
+.edit-location-search-notice p {
+  margin: 0;
+
+  font-size: 11px;
+
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   MAP SEARCH LOADING OVERLAY
+======================================== */
+
+.edit-location-map-loading {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1100;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  background: rgba(248, 247, 244, 0.78);
+
+  backdrop-filter: blur(2px);
+
+  color: #a05239;
+}
+
+.edit-location-map-loading span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+
+/* ========================================
+   RESPONSIVE SEARCH CONTROLS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .edit-location-search {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 12px;
+  }
+
+  .edit-location-search-button {
+    width: 100%;
+  }
+
+}

@@ -1,0 +1,463 @@
+/* ========================================
+   DISCOVER — CATEGORY FILTERS
+======================================== */
+
+.discover-filters {
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 44px auto 0;
+
+  min-width: 0;
+}
+
+
+/* ========================================
+   FILTER SECTION HEADING
+======================================== */
+
+.discover-filter-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 24px;
+}
+
+.discover-filter-heading h2 {
+  margin: 0;
+
+  font-family: var(--font-display, Georgia, serif);
+
+  font-size: clamp(26px, 3vw, 34px);
+
+  font-weight: 500;
+
+  letter-spacing: -0.6px;
+}
+
+.discover-filter-heading p {
+  margin: 10px 0 0;
+
+  color: var(--discover-muted);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+.discover-filter-heading > svg {
+  flex-shrink: 0;
+
+  color: var(--discover-accent);
+
+  opacity: 0.65;
+}
+
+
+/* ========================================
+   CATEGORY GRID
+======================================== */
+
+.discover-category-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(130px, 1fr));
+
+  gap: 12px;
+}
+
+.discover-category {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 124px;
+
+  padding: 18px 12px;
+
+  border: 1px solid var(--discover-border);
+  border-radius: 5px;
+
+  background: var(--discover-surface);
+
+  color: var(--discover-text);
+
+  font: inherit;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.discover-category > svg {
+  flex-shrink: 0;
+
+  color: var(--discover-accent);
+
+  transition: transform 180ms ease;
+}
+
+.discover-category-name {
+  font-size: 11px;
+  font-weight: 800;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.discover-category-count {
+  color: var(--discover-muted);
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+
+/* ========================================
+   CATEGORY HOVER
+======================================== */
+
+.discover-category:hover:not(:disabled):not(.is-active) {
+  transform: translateY(-2px);
+
+  border-color: #b99b89;
+
+  background: #f2ece4;
+}
+
+.discover-category:hover:not(:disabled) > svg {
+  transform: translateY(-2px);
+}
+
+
+/* ========================================
+   SELECTED CATEGORY
+======================================== */
+
+.discover-category.is-active {
+  border-color: var(--discover-accent);
+
+  background: var(--discover-accent);
+
+  color: #ffffff;
+}
+
+.discover-category.is-active > svg {
+  color: #ffffff;
+}
+
+.discover-category.is-active .discover-category-count {
+  color: #f0ddd5;
+}
+
+.discover-category:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   FILTER TOOLBAR
+======================================== */
+
+.discover-filter-toolbar {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 18px;
+
+  margin-top: 25px;
+
+  padding: 18px 0;
+
+  border-top: 1px solid var(--discover-border);
+  border-bottom: 1px solid var(--discover-border);
+}
+
+.discover-filter-summary {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--discover-muted);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.discover-filter-summary svg {
+  color: var(--discover-accent);
+}
+
+
+/* ========================================
+   SORTING CONTROL
+======================================== */
+
+.discover-sort {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.discover-sort label {
+  color: var(--discover-muted);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.discover-sort-wrapper {
+  position: relative;
+}
+
+.discover-sort-wrapper select {
+  min-height: 40px;
+
+  padding: 10px 38px 10px 14px;
+
+  border: 1px solid var(--discover-border);
+  border-radius: 4px;
+
+  background: var(--discover-surface);
+
+  color: var(--discover-text);
+
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  appearance: none;
+
+  cursor: pointer;
+}
+
+.discover-sort-wrapper select:focus-visible {
+  outline: 2px solid var(--discover-accent);
+
+  outline-offset: 2px;
+}
+
+.discover-sort-wrapper > svg {
+  position: absolute;
+
+  top: 50%;
+  right: 12px;
+
+  transform: translateY(-50%);
+
+  color: var(--discover-accent);
+
+  pointer-events: none;
+}
+
+
+/* ========================================
+   ACTIVE FILTER INDICATORS
+======================================== */
+
+.discover-active-filters {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  padding: 18px 0 0;
+}
+
+.discover-active-label {
+  margin-right: 5px;
+
+  color: var(--discover-muted);
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.discover-filter-tag {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  max-width: 100%;
+
+  padding: 8px 12px;
+
+  border: 1px solid #e3d5c9;
+  border-radius: 4px;
+
+  background: #f0e7dd;
+
+  color: #8b4834;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+.discover-filter-tag button {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  padding: 2px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+}
+
+.discover-reset-filters {
+  margin-left: auto;
+
+  padding: 6px 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--discover-accent);
+
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.discover-reset-filters:hover {
+  text-decoration: underline;
+
+  text-underline-offset: 3px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 850px) {
+
+  .discover-category-list {
+    grid-template-columns:
+      repeat(auto-fill, minmax(115px, 1fr));
+
+    gap: 10px;
+  }
+
+  .discover-category {
+    min-height: 115px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .discover-filters {
+    margin-top: 34px;
+  }
+
+  .discover-category-list {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .discover-category {
+    min-height: 108px;
+
+    padding: 14px 8px;
+
+    gap: 8px;
+  }
+
+  .discover-category > svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .discover-category-name {
+    font-size: 10px;
+  }
+
+  .discover-filter-toolbar {
+    gap: 12px;
+  }
+
+  .discover-sort {
+    gap: 8px;
+  }
+
+  .discover-sort-wrapper select {
+    padding-left: 10px;
+
+    font-size: 10px;
+  }
+
+  .discover-active-label {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .discover-category-list {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .discover-category,
+  .discover-category > svg {
+    transition: none;
+  }
+
+  .discover-category:hover:not(:disabled),
+  .discover-category:hover:not(:disabled) > svg {
+    transform: none;
+  }
+
+}

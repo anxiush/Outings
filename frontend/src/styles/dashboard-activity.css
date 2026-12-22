@@ -1,0 +1,535 @@
+/* ========================================
+   ACTIVITY SECTION
+======================================== */
+
+.dashboard-activity {
+    min-width: 0;
+
+    margin-top: 36px;
+    padding: 30px;
+
+    background: var(--dashboard-surface);
+
+    border: 1px solid var(--dashboard-border);
+    border-radius: 5px;
+}
+
+
+/* ========================================
+   ACTIVITY HEADER
+======================================== */
+
+.activity-heading {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.activity-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-eyebrow {
+    color: var(--dashboard-accent);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.activity-heading h2 {
+    margin: 12px 0 8px;
+
+    color: var(--dashboard-text);
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 500;
+
+    line-height: 1.2;
+}
+
+.activity-heading p {
+    margin: 0;
+
+    color: var(--dashboard-muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.activity-period {
+    display: inline-flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 7px;
+    padding: 9px 12px;
+
+    background: #f8f7f4;
+
+    border: 1px solid var(--dashboard-border);
+    border-radius: 4px;
+
+    color: var(--dashboard-muted);
+
+    font-size: 11px;
+}
+
+
+/* ========================================
+   ACTIVITY SUMMARY
+======================================== */
+
+.activity-summary {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin: 30px 0 40px;
+    padding: 24px 0;
+
+    border-top: 1px solid var(--dashboard-border);
+    border-bottom: 1px solid var(--dashboard-border);
+}
+
+.activity-summary-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.activity-summary-item + .activity-summary-item {
+    padding-left: 24px;
+
+    border-left: 1px solid var(--dashboard-border);
+}
+
+.activity-summary-item > span {
+    color: var(--dashboard-muted);
+
+    font-size: 12px;
+}
+
+.activity-summary-item strong {
+    color: var(--dashboard-text);
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 38px;
+    font-weight: 500;
+
+    line-height: 1.2;
+}
+
+.activity-summary-item small {
+    color: var(--dashboard-muted);
+
+    font-size: 11px;
+}
+
+.activity-summary-item .activity-best-month {
+    font-size: clamp(22px, 3vw, 32px);
+}
+
+.activity-summary-item .activity-highlight {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--dashboard-accent);
+}
+
+
+/* ========================================
+   CHART LAYOUT
+======================================== */
+
+.activity-chart {
+    display: grid;
+
+    grid-template-columns: 35px minmax(0, 1fr);
+
+    gap: 12px;
+
+    padding-top: 15px;
+}
+
+.activity-y-axis {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    height: 240px;
+
+    color: var(--dashboard-muted);
+
+    font-size: 11px;
+
+    text-align: right;
+}
+
+.activity-y-axis span {
+    line-height: 0;
+}
+
+.activity-chart-body {
+    min-width: 0;
+}
+
+.activity-plot {
+    position: relative;
+
+    height: 240px;
+}
+
+
+/* ========================================
+   CHART GRID LINES
+======================================== */
+
+.activity-grid-lines {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    pointer-events: none;
+}
+
+.activity-grid-lines div {
+    border-top: 1px dashed #ded8ce;
+}
+
+.activity-grid-lines div:last-child {
+    border-top-style: solid;
+}
+
+
+/* ========================================
+   MONTHLY BARS
+======================================== */
+
+.activity-bars {
+    position: absolute;
+
+    inset: 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.activity-bar-column {
+    position: relative;
+
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    min-width: 0;
+
+    outline: none;
+}
+
+.activity-bar {
+    position: relative;
+
+    width: 65%;
+    max-width: 52px;
+
+    background: #9eac98;
+
+    border-radius: 4px 4px 0 0;
+
+    transition:
+        height 300ms ease,
+        background 180ms ease;
+}
+
+.activity-bar-highlight {
+    background: var(--dashboard-accent);
+}
+
+.activity-bar-column:hover .activity-bar,
+.activity-bar-column:focus-visible .activity-bar {
+    background: #647360;
+}
+
+.activity-bar-column:hover .activity-bar-highlight,
+.activity-bar-column:focus-visible .activity-bar-highlight {
+    background: #823b28;
+}
+
+.activity-bar-column:focus-visible {
+    outline: 1px dashed var(--dashboard-accent);
+    outline-offset: 3px;
+}
+
+.activity-bar-value {
+    position: absolute;
+
+    top: -22px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: var(--dashboard-muted);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   CHART TOOLTIPS
+======================================== */
+
+.activity-tooltip {
+    position: absolute;
+
+    top: 8px;
+    left: 50%;
+
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 105px;
+
+    padding: 10px 12px;
+
+    transform: translateX(-50%) translateY(4px);
+
+    background: #252420;
+
+    border-radius: 4px;
+
+    color: #ffffff;
+
+    font-size: 11px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 150ms ease,
+        transform 150ms ease;
+}
+
+.activity-tooltip strong {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.activity-tooltip span {
+    color: #e5dcd0;
+}
+
+.activity-bar-column:hover .activity-tooltip,
+.activity-bar-column:focus-visible .activity-tooltip {
+    opacity: 1;
+
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* ========================================
+   HORIZONTAL AXIS
+======================================== */
+
+.activity-x-axis {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 14px;
+
+    color: var(--dashboard-muted);
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   CHART LEGEND
+======================================== */
+
+.activity-legend {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    margin-top: 30px;
+}
+
+.activity-legend-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--dashboard-muted);
+
+    font-size: 11px;
+}
+
+.activity-legend-dot {
+    width: 9px;
+    height: 9px;
+
+    background: #9eac98;
+
+    border-radius: 2px;
+}
+
+.activity-legend-dot.highlight {
+    background: var(--dashboard-accent);
+}
+
+
+/* ========================================
+   EMPTY ACTIVITY STATE
+======================================== */
+
+.activity-empty {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 230px;
+
+    padding: 20px;
+
+    color: var(--dashboard-accent);
+
+    text-align: center;
+}
+
+.activity-empty h3 {
+    margin: 18px 0 8px;
+
+    color: var(--dashboard-text);
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.activity-empty p {
+    max-width: 300px;
+
+    margin: 0;
+
+    color: var(--dashboard-muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 650px) {
+
+    .dashboard-activity {
+        margin-top: 24px;
+        padding: 20px 16px;
+    }
+
+    .activity-heading {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .activity-summary {
+        gap: 14px;
+    }
+
+    .activity-summary-item + .activity-summary-item {
+        padding-left: 14px;
+    }
+
+    .activity-summary-item strong {
+        font-size: 30px;
+    }
+
+    .activity-summary-item .activity-best-month {
+        font-size: 22px;
+    }
+
+    .activity-chart {
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .activity-y-axis,
+    .activity-plot {
+        height: 180px;
+    }
+
+    .activity-bars,
+    .activity-x-axis {
+        gap: 5px;
+    }
+
+    .activity-bar {
+        width: 75%;
+    }
+
+    .activity-legend {
+        gap: 12px;
+    }
+
+    .activity-legend-item {
+        font-size: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .activity-bar,
+    .activity-tooltip {
+        transition: none;
+    }
+
+}

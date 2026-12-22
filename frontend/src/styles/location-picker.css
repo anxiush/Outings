@@ -1,0 +1,85 @@
+/* Location selection mode */
+
+.leaflet-container.map-selecting-location {
+  cursor: crosshair;
+}
+
+/* Custom selection marker */
+
+.outing-selection-marker {
+  background: transparent;
+  border: none;
+}
+
+.selection-marker-container {
+  position: relative;
+  width: 46px;
+  height: 56px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.selection-marker-container svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  filter: drop-shadow(
+    0px 4px 5px rgba(28, 30, 27, 0.28)
+  );
+  transform-origin: bottom center;
+  animation: selection-pin-drop 0.32s ease-out;
+}
+
+/* Ground shadow */
+
+.selection-marker-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 20px;
+  height: 7px;
+  transform: translateX(-50%);
+  background: rgba(36, 34, 28, 0.22);
+  border-radius: 50%;
+  filter: blur(2px);
+  z-index: 1;
+}
+
+/* Marker entrance animation */
+
+@keyframes selection-pin-drop {
+
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.85);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Draggable cursor */
+
+.map-selecting-location .outing-selection-marker {
+  cursor: grab;
+}
+
+.map-selecting-location .outing-selection-marker:active {
+  cursor: grabbing;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .selection-marker-container svg {
+    animation: none;
+  }
+}

@@ -1,0 +1,255 @@
+/* ========================================
+   OUTINGS — JOURNAL STORY ACTIONS
+======================================== */
+
+.journal-detail-page .story-topbar {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.story-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.story-action-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 40px;
+
+  padding: 10px 15px;
+
+  border: 1px solid var(--story-line);
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: var(--story-ink);
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.story-action-button:hover {
+  background: #f0e2d9;
+
+  border-color: var(--story-accent);
+
+  color: var(--story-accent);
+}
+
+.story-action-button:focus-visible {
+  outline: 2px solid var(--story-accent);
+
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   SUCCESS NOTIFICATION
+======================================== */
+
+.story-success-notice {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  max-width: 1100px;
+
+  margin: 0 auto 24px;
+
+  padding: 14px 16px;
+
+  background: #eaf2e9;
+
+  border: 1px solid #c8dac6;
+  border-radius: 5px;
+
+  color: #386345;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1.6;
+
+  animation: story-notice-enter 220ms ease-out;
+}
+
+.story-success-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 25px;
+  height: 25px;
+
+  border-radius: 50%;
+
+  background: #386345;
+
+  color: #ffffff;
+
+  font-size: 13px;
+}
+
+.story-notice-dismiss {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 28px;
+
+  margin-left: auto;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: #386345;
+
+  font-size: 22px;
+
+  cursor: pointer;
+}
+
+.story-notice-dismiss:hover {
+  background: #d7e7d5;
+}
+
+.story-notice-dismiss:focus-visible {
+  outline: 2px solid #386345;
+
+  outline-offset: 2px;
+}
+
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes story-notice-enter {
+  from {
+    opacity: 0;
+
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+  .story-action-button {
+    min-height: 36px;
+
+    padding: 9px 12px;
+
+    font-size: 11px;
+  }
+
+  .story-success-notice {
+    padding: 12px;
+
+    font-size: 11px;
+  }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .story-action-button,
+  .story-success-notice {
+    animation: none;
+
+    transition: none;
+  }
+
+}
+
+
+/* ========================================
+   DELETE OUTING ACTION
+======================================== */
+
+.story-action-button--delete {
+  min-width: 40px;
+
+  padding: 10px;
+
+  color: #a13d2c;
+}
+
+.story-action-button--delete:hover {
+  background: #f8e9e5;
+
+  border-color: #a13d2c;
+
+  color: #a13d2c;
+}
+
+.story-action-button--delete:focus-visible {
+  outline: 2px solid #a13d2c;
+
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+
+  .story-action-button--delete {
+    min-width: 36px;
+
+    padding: 8px;
+  }
+
+}

@@ -1,0 +1,401 @@
+/* ========================================
+   PERSONAL HIGHLIGHTS SECTION
+======================================== */
+
+.dashboard-highlights {
+    position: relative;
+
+    min-width: 0;
+
+    margin-top: 36px;
+    padding: 36px;
+
+    background: #252e27;
+
+    border: 1px solid #354137;
+    border-radius: 5px;
+
+    color: #fffdf9;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.highlights-heading {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 28px;
+
+    border-bottom: 1px solid #526057;
+}
+
+.highlights-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.highlights-eyebrow {
+    color: #d8b69b;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.highlights-heading h2 {
+    margin: 14px 0 12px;
+
+    color: #fffdf9;
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 500;
+
+    line-height: 1.2;
+}
+
+.highlights-heading p {
+    max-width: 500px;
+
+    margin: 0;
+
+    color: #bfc7ba;
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.highlights-decoration {
+    flex-shrink: 0;
+
+    color: #d8b69b;
+}
+
+
+/* ========================================
+   HIGHEST-RATED EXPERIENCE
+======================================== */
+
+.highlight-best-experience {
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 30px 0;
+}
+
+.highlight-best-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 65px;
+    height: 65px;
+
+    background: #3d493d;
+
+    border: 1px solid #526057;
+    border-radius: 4px;
+
+    color: #e6c5a5;
+}
+
+.highlight-best-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.highlight-label {
+    color: #bfc7ba;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.highlight-best-content h3 {
+    margin: 9px 0;
+
+    color: #fffdf9;
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 500;
+
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.highlight-best-content p {
+    margin: 0 0 12px;
+
+    color: #bfc7ba;
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   EXPERIENCE RATING
+======================================== */
+
+.highlight-rating {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 12px;
+
+    color: #e6c5a5;
+}
+
+.highlight-stars {
+    display: flex;
+
+    align-items: center;
+
+    gap: 4px;
+}
+
+.highlight-rating > span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   PERSONAL MILESTONES
+======================================== */
+
+.highlights-milestones {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    padding: 28px 0;
+
+    border-top: 1px solid #526057;
+    border-bottom: 1px solid #526057;
+}
+
+.highlight-milestone {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.highlight-milestone + .highlight-milestone {
+    padding-left: 24px;
+
+    border-left: 1px solid #526057;
+}
+
+.highlight-milestone > svg {
+    color: #d8b69b;
+}
+
+.highlight-milestone strong {
+    color: #fffdf9;
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+.highlight-milestone p {
+    margin: 0;
+
+    color: #bfc7ba;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   JOURNAL LINK
+======================================== */
+
+.highlights-journal-link {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-top: 26px;
+
+    color: #e6c5a5;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 0.6px;
+
+    text-decoration: none;
+
+    transition: color 180ms ease;
+}
+
+.highlights-journal-link svg {
+    flex-shrink: 0;
+
+    transition: transform 180ms ease;
+}
+
+.highlights-journal-link:hover {
+    color: #fffdf9;
+}
+
+.highlights-journal-link:hover svg {
+    transform: translate(3px, -3px);
+}
+
+.highlights-journal-link:focus-visible {
+    outline: 2px solid #e6c5a5;
+    outline-offset: 6px;
+}
+
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.highlight-empty {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 170px;
+
+    padding: 24px 12px;
+
+    color: #d8b69b;
+
+    text-align: center;
+}
+
+.highlight-empty h3 {
+    margin: 0;
+
+    color: #fffdf9;
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.highlight-empty p {
+    max-width: 320px;
+
+    margin: 0;
+
+    color: #bfc7ba;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 650px) {
+
+    .dashboard-highlights {
+        margin-top: 24px;
+        padding: 24px 18px;
+    }
+
+    .highlights-heading {
+        gap: 12px;
+    }
+
+    .highlights-decoration {
+        width: 25px;
+        height: 25px;
+    }
+
+    .highlight-best-experience {
+        gap: 12px;
+        padding: 24px 0;
+    }
+
+    .highlight-best-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .highlight-best-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .highlights-milestones {
+        gap: 14px;
+    }
+
+    .highlight-milestone + .highlight-milestone {
+        padding-left: 14px;
+    }
+
+    .highlight-milestone strong {
+        font-size: 25px;
+    }
+
+    .highlight-milestone p {
+        font-size: 11px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .highlights-journal-link,
+    .highlights-journal-link svg {
+        transition: none;
+    }
+
+    .highlights-journal-link:hover svg {
+        transform: none;
+    }
+
+}

@@ -1,0 +1,121 @@
+[
+{
+    "model": "places.category",
+    "pk": 1,
+    "fields": {
+        "name": "Park & Garden"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 2,
+    "fields": {
+        "name": "Restaurant"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 3,
+    "fields": {
+        "name": "Café"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 4,
+    "fields": {
+        "name": "Bar & Pub"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 5,
+    "fields": {
+        "name": "Cinema"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 6,
+    "fields": {
+        "name": "Museum"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 7,
+    "fields": {
+        "name": "Shopping"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 8,
+    "fields": {
+        "name": "Historical Place"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 9,
+    "fields": {
+        "name": "Adventure"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 10,
+    "fields": {
+        "name": "Entertainment"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 11,
+    "fields": {
+        "name": "Nature"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 12,
+    "fields": {
+        "name": "Beach"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 13,
+    "fields": {
+        "name": "Religious Place"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 14,
+    "fields": {
+        "name": "Sports & Recreation"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 15,
+    "fields": {
+        "name": "Art Gallery"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 16,
+    "fields": {
+        "name": "Library & Bookstore"
+    }
+},
+{
+    "model": "places.category",
+    "pk": 17,
+    "fields": {
+        "name": "Other"
+    }
+}
+]

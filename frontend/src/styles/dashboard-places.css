@@ -1,0 +1,315 @@
+/* ========================================
+   MOST VISITED PLACES SECTION
+======================================== */
+
+.dashboard-places {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 30px;
+
+    background: var(--dashboard-surface);
+
+    border: 1px solid var(--dashboard-border);
+    border-radius: 5px;
+}
+
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.dashboard-places-heading {
+    margin-bottom: 28px;
+}
+
+.dashboard-places-eyebrow {
+    color: var(--dashboard-accent);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.dashboard-places-heading h2 {
+    margin: 12px 0 8px;
+
+    color: var(--dashboard-text);
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 500;
+
+    line-height: 1.2;
+}
+
+.dashboard-places-heading p {
+    margin: 0;
+
+    color: var(--dashboard-muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   VISITED PLACES LIST
+======================================== */
+
+.dashboard-places-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-visited-place {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--dashboard-border);
+}
+
+.dashboard-visited-place:first-child {
+    padding-top: 0;
+}
+
+.dashboard-visited-place:last-child {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   PLACE RANK
+======================================== */
+
+.visited-place-rank {
+    flex-shrink: 0;
+
+    min-width: 20px;
+
+    color: #9c9387;
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.is-top-place .visited-place-rank {
+    color: var(--dashboard-accent);
+}
+
+
+/* ========================================
+   PLACE ICON
+======================================== */
+
+.visited-place-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    background: #e1e5db;
+    color: #647360;
+
+    border-radius: 4px;
+}
+
+.is-top-place .visited-place-icon {
+    background: #f0e2d9;
+    color: var(--dashboard-accent);
+}
+
+
+/* ========================================
+   PLACE INFORMATION
+======================================== */
+
+.visited-place-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.visited-place-info h3 {
+    margin: 0 0 6px;
+
+    color: var(--dashboard-text);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.visited-place-info span {
+    color: var(--dashboard-muted);
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.is-top-place .visited-place-info span {
+    color: var(--dashboard-accent);
+}
+
+
+/* ========================================
+   VISIT COUNT
+======================================== */
+
+.visited-place-count {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    flex-shrink: 0;
+
+    gap: 3px;
+}
+
+.visited-place-count strong {
+    color: var(--dashboard-text);
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 28px;
+    font-weight: 500;
+
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.visited-place-count span {
+    color: var(--dashboard-muted);
+
+    font-size: 10px;
+}
+
+.is-top-place .visited-place-count strong {
+    color: var(--dashboard-accent);
+}
+
+
+/* ========================================
+   SECTION FOOTER
+======================================== */
+
+.dashboard-places-footer {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: auto;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--dashboard-border);
+
+    color: var(--dashboard-muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.dashboard-places-empty {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    min-height: 220px;
+
+    padding: 20px;
+
+    color: var(--dashboard-accent);
+
+    text-align: center;
+}
+
+.dashboard-places-empty h3 {
+    margin: 18px 0 8px;
+
+    color: var(--dashboard-text);
+
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.dashboard-places-empty p {
+    max-width: 280px;
+
+    margin: 0;
+
+    color: var(--dashboard-muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 650px) {
+
+    .dashboard-places {
+        padding: 20px 16px;
+    }
+
+    .dashboard-visited-place {
+        gap: 9px;
+        padding: 16px 0;
+    }
+
+    .visited-place-rank {
+        min-width: 17px;
+        font-size: 16px;
+    }
+
+    .visited-place-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .visited-place-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .visited-place-info h3 {
+        font-size: 12px;
+    }
+
+    .visited-place-count strong {
+        font-size: 24px;
+    }
+
+}

@@ -1,0 +1,132 @@
+.map-mode-indicator.outing-pin-confirmation {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 11px;
+
+  width: min(320px, calc(100% - 48px));
+  max-width: calc(100% - 48px);
+  padding: 16px;
+
+  background: #fffefa;
+  color: #292f2b;
+
+  border: 1px solid #e6dfd6;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 24px rgba(41, 47, 43, 0.12);
+  white-space: normal;
+
+  /* Allow interaction with the confirmation panel */
+  pointer-events: auto;
+  cursor: default;
+}
+
+.outing-pin-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a05239;
+}
+
+.outing-pin-heading strong {
+  flex: 1;
+  color: #292f2b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.outing-pin-close {
+  display: grid;
+  place-items: center;
+
+  width: 28px;
+  height: 28px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #77736e;
+
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.outing-pin-close:hover {
+  background: #f1ece6;
+}
+
+.outing-pin-instructions,
+.outing-pin-coordinates {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #77736e;
+}
+
+.outing-pin-coordinates {
+  color: #514d47;
+  font-variant-numeric: tabular-nums;
+}
+
+.outing-pin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.outing-pin-cancel,
+.outing-pin-confirm {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+
+  min-height: 38px;
+  padding: 8px 12px;
+
+  border: 1px solid #ded7cf;
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.outing-pin-cancel {
+  flex: 1;
+  background: #fffefa;
+  color: #514d47;
+}
+
+.outing-pin-confirm {
+  flex: 2;
+  background: #a05239;
+  border-color: #a05239;
+  color: #fff;
+}
+
+.outing-pin-cancel:hover {
+  background: #f1ece6;
+}
+
+.outing-pin-confirm:not(:disabled):hover {
+  background: #89432d;
+  border-color: #89432d;
+}
+
+.outing-pin-confirm:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.outing-pin-confirmation button:focus-visible {
+  outline: 2px solid #a05239;
+  outline-offset: 2px;
+}
