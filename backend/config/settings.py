@@ -263,7 +263,7 @@ CORS_ALLOWED_ORIGINS = [
 if not DEBUG:
 
     # Redirect HTTP requests to HTTPS
-    SECURE_SSL_REDIRECT = True
+    SECURE_SSL_REDIRECT = not bool(os.getenv("RENDER"))
 
     # Secure cookies
     SESSION_COOKIE_SECURE = True
